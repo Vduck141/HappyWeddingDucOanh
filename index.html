@@ -377,7 +377,7 @@ niềm hạnh phúc trong ngày trọng đại này.</div></div></div>
 </div>
 <div id="music-toggle" role="button" aria-label="Bật/tắt nhạc" onclick="nhac()">
 <img class="m-logo" src="anh/logo-nhac.png?v=3" alt="Nhạc nền"></div>
-<audio id="am" loop preload="auto" src="anh/ngay-dau-tien.mp3"></audio>
+<audio id="am" autoplay loop playsinline webkit-playsinline preload="auto" src="anh/ngay-dau-tien.mp3"></audio>
 <div id="lb" onclick="if(event.target===this)dongLB()"><span class="x" onclick="dongLB()">×</span><button class="lb-nav l" type="button" onclick="event.stopPropagation();stepLB(-1)">‹</button><img id="lb-img" src="" alt=""><button class="lb-nav r" type="button" onclick="event.stopPropagation();stepLB(1)">›</button></div>
 <div id="co" onclick="if(event.target===this)this.classList.remove('on')"><div class="ck">
 <div style="left:0;top:0;width:420px;height:284px;overflow:hidden"><img src="anh/cuoi/3184.webp" alt="Cảm ơn" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block"></div>
@@ -453,21 +453,29 @@ if(qs.has('skip')){
   window.scrollTo(0,0);
 }
 
-let _userMuted=false;
+let _userMuted=false,_unlocked=false;
+const _am=document.getElementById('am'), _mb=document.getElementById('music-toggle');
+if(_am&&_mb){
+  _am.addEventListener('play',()=>{_unlocked=true;_mb.classList.add('playing')});
+  _am.addEventListener('pause',()=>{_mb.classList.remove('playing')});
+}
+function _clearUnlock(){
+  ['click','touchend','touchstart','pointerdown','keydown'].forEach(t=>document.removeEventListener(t,_unlock,true));
+}
 function batNhac(){
-  const b=document.getElementById('music-toggle'),a=document.getElementById('am');
+  const b=_mb||document.getElementById('music-toggle'),a=_am||document.getElementById('am');
   if(!a) return;
   _userMuted=false;
   a.muted=false;
   const pr=a.play();
   if(pr&&pr.then){
-    pr.then(()=>{b.classList.add('playing')}).catch(()=>{b.classList.remove('playing')});
+    pr.then(()=>{_unlocked=true;b.classList.add('playing');_clearUnlock()}).catch(()=>{b.classList.remove('playing')});
   }else{
-    b.classList.add('playing');
+    _unlocked=true;b.classList.add('playing');_clearUnlock();
   }
 }
 function tatNhac(byUser){
-  const b=document.getElementById('music-toggle'),a=document.getElementById('am');
+  const b=_mb||document.getElementById('music-toggle'),a=_am||document.getElementById('am');
   if(!a) return;
   if(byUser) _userMuted=true;
   a.muted=true;
@@ -475,22 +483,23 @@ function tatNhac(byUser){
   b.classList.remove('playing');
 }
 function nhac(){
-  const a=document.getElementById('am');
+  const a=_am||document.getElementById('am');
   if(!a) return;
   a.paused ? batNhac() : tatNhac(true);
 }
-// Tự phát nhạc ngay khi mở link; nếu trình duyệt (iOS Safari/Zalo) chặn trước khi chạm thì bật ngay ở cú chạm đầu tiên bất kỳ
+function _unlock(ev){
+  if(_userMuted||_unlocked) return;
+  if(ev.target && ev.target.closest && ev.target.closest('#music-toggle')) return;
+  const a=_am||document.getElementById('am');
+  if(a && a.paused) batNhac();
+}
+// Thử tự phát ngay khi mở link (autoplay + JS play khi sẵn sàng); nếu iOS chặn thì chỉ gỡ listener KHI play() thật sự thành công ở cú chạm bất kỳ
 if(!qs.has('shot')){
   batNhac();
-  window.addEventListener('load',()=>{if(!_userMuted&&document.getElementById('am')?.paused)batNhac()});
-  const _unlock=(ev)=>{
-    if(_userMuted) return;
-    if(ev.target && ev.target.closest && ev.target.closest('#music-toggle')) return;
-    const a=document.getElementById('am');
-    if(a && a.paused) batNhac();
-    ['pointerdown','touchstart','click'].forEach(t=>document.removeEventListener(t,_unlock,true));
-  };
-  ['pointerdown','touchstart','click'].forEach(t=>document.addEventListener(t,_unlock,{capture:true,passive:true}));
+  if(_am) _am.addEventListener('canplay',()=>{if(!_userMuted&&!_unlocked&&_am.paused)batNhac()},{once:true});
+  window.addEventListener('load',()=>{if(!_userMuted&&!_unlocked&&_am&&_am.paused)batNhac()});
+  document.addEventListener('WeixinJSBridgeReady',()=>{if(!_userMuted)batNhac()},false);
+  ['click','touchend','touchstart','pointerdown','keydown'].forEach(t=>document.addEventListener(t,_unlock,true));
 }
 // Thoát link / ẩn tab / chuyển app / khoá màn hình -> tắt nhạc NGAY LẬP TỨC (0 giây trễ)
 const _stopNow=()=>{tatNhac(false)};
