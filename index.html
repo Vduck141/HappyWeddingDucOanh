@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=420, user-scalable=no">
 <title>Thiệp cưới Đức &amp; Oanh</title>
-<meta name="description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình vào lúc 11:00 Chủ nhật 24/01/2027 tại Khách sạn Hoàng Quân, Nam Hồng Lĩnh, Hà Tĩnh.">
+<meta name="description" content="Trân trọng kính mời tới dự lễ thành hôn &amp; chung vui cùng gia đình chúng tôi vào lúc 11:00 Chủ nhật 24/01/2027 tại Khách sạn Hoàng Quân, Nam Hồng Lĩnh, Hà Tĩnh.">
 <link rel="icon" type="image/png" href="anh/dau-sap.png">
 <link rel="apple-touch-icon" href="anh/og-bia.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vduck141.github.io/HappyWeddingDucOanh/">
 <meta property="og:site_name" content="Thiệp cưới Đức &amp; Oanh – 24.01.2027">
 <meta property="og:title" content="Thiệp cưới Đức &amp; Oanh – 24.01.2027">
-<meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình vào lúc 11:00 Chủ nhật 24/01/2027 tại Khách sạn Hoàng Quân, Nam Hồng Lĩnh, Hà Tĩnh.">
+<meta property="og:description" content="Trân trọng kính mời tới dự lễ thành hôn &amp; chung vui cùng gia đình chúng tôi vào lúc 11:00 Chủ nhật 24/01/2027 tại Khách sạn Hoàng Quân, Nam Hồng Lĩnh, Hà Tĩnh.">
 <meta property="og:image" content="https://vduck141.github.io/HappyWeddingDucOanh/anh/og-bia.jpg">
 <meta property="og:image:secure_url" content="https://vduck141.github.io/HappyWeddingDucOanh/anh/og-bia.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Thiệp cưới Đức &amp; Oanh – 24.01.2027">
-<meta name="twitter:description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình vào lúc 11:00 Chủ nhật 24/01/2027 tại Khách sạn Hoàng Quân, Nam Hồng Lĩnh, Hà Tĩnh.">
+<meta name="twitter:description" content="Trân trọng kính mời tới dự lễ thành hôn &amp; chung vui cùng gia đình chúng tôi vào lúc 11:00 Chủ nhật 24/01/2027 tại Khách sạn Hoàng Quân, Nam Hồng Lĩnh, Hà Tĩnh.">
 <meta name="twitter:image" content="https://vduck141.github.io/HappyWeddingDucOanh/anh/og-bia.jpg">
 <style>
 @font-face{font-family:'Boheme Floral';src:url('fonts/BohemeFloral-Viet.ttf');font-display:block}
@@ -253,7 +253,7 @@ html.cv-lock #pg { transform: scale(.965); filter: blur(1.5px); }
       <div class="cv-mid">
         <div class="cv-invite-lbl">TRÂN TRỌNG KÍNH MỜI</div>
         <div class="cv-guest" id="cv-guest">Bạn &amp; Gia Đình</div>
-        <div class="cv-sub">tới dự lễ thành hôn của chúng mình</div>
+        <div class="cv-sub">tới dự lễ thành hôn &amp; chung vui cùng gia đình chúng tôi.</div>
       </div>
       <div class="cv-seal-wrap" onclick="moThiep()">
         <button class="cv-seal-btn" type="button" aria-label="Chạm dấu sáp để mở thiệp">
@@ -407,7 +407,7 @@ const GUEST_K=qs.get('k')||'';
 
 // Chuẩn hoá tên khách hiển thị lên thiệp (vd: "GĐ cô Thủy" -> "Gia đình cô Thủy", "anh việt đức" -> "Anh Việt Đức")
 function fmtTenThiep(raw){
-  let s=String(raw||'').replace(/\s+/g,' ').trim();
+  let s=String(raw||'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
   if(!s) return '';
   s=s.replace(/\s*:\s*/g,' ').replace(/\s*\([^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
   const LOW=new Set(['anh','chị','em','cô','chú','bác','o','dì','mự','cậu','mợ','ông','bà','bạn','thầy','vợ','chồng','và','cùng','các','cháu','con']);
