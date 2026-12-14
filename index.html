@@ -396,9 +396,9 @@ function fmtTenThiep(raw){
   const LOW=new Set(['anh','chị','em','cô','chú','bác','o','dì','mự','cậu','mợ','ông','bà','bạn','thầy','vợ','chồng','và','cùng','các','cháu','con']);
   const ABBR={'a':'anh','c':'chị','e':'em'};
   const cap=w=>w?w[0].toLocaleUpperCase('vi-VN')+w.slice(1):'';
-  const hasGD=/^(gđ|gd|gia\s*đình)\b/i.test(s);
+  const hasGD=/^(gđ|gd|gia\s+đình)(?:\s|$)/i.test(s);
   if(hasGD){
-    s=s.replace(/^(gđ|gd|gia\s*đình)\s*/i,'').trim();
+    s=s.replace(/^(gđ|gd|gia\s+đình)\s*/i,'').trim();
     const parts=s.split(' ').filter(Boolean).map((w,idx)=>{
       const lw=w.toLocaleLowerCase('vi-VN');
       if(idx===0 && ABBR[lw]) return ABBR[lw];
