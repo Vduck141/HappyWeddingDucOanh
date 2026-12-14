@@ -90,7 +90,9 @@ html.cv-lock #pg { transform: scale(.965); filter: blur(1.5px); }
   font: 400 48px/1.22 'Luxurious Script', serif; letter-spacing: .5px; word-spacing: 4px;
   color: #5b3b2c; max-width: 368px; min-height: 58px;
   display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; padding: 0 8px; word-break: break-word;
+  transition: opacity .35s ease;
 }
+.cv-guest.loading { opacity: 0; }
 .cv-guest.long { font-size: 40px; letter-spacing: .4px; word-spacing: 3px; }
 .cv-guest.xlong { font-size: 33px; letter-spacing: .3px; word-spacing: 2px; }
 .cv-sub { font: italic 14px/1.55 'EB Garamond', serif; color: #7c5f4c; letter-spacing: .3px; margin-bottom: 36px; }
@@ -504,17 +506,54 @@ function fmtTenThiep(raw){
 }
 
 const rawTo=qs.get('to')||'';
-const guestName=fmtTenThiep(rawTo) || 'Bạn & Gia Đình';
+let guestName=fmtTenThiep(rawTo) || 'Bạn & Gia Đình';
+let hasPersonalName=!!rawTo;
 const cv=document.getElementById('cover'), cvGuest=document.getElementById('cv-guest');
-if(cvGuest){
-  cvGuest.textContent=guestName;
-  cvGuest.classList.toggle('long', guestName.length>14 && guestName.length<=22);
-  cvGuest.classList.toggle('xlong', guestName.length>22);
+function apDungTenKhach(tenRaw, isPersonal){
+  const ten=fmtTenThiep(tenRaw) || 'Bạn & Gia Đình';
+  guestName=ten;
+  if(isPersonal && tenRaw) hasPersonalName=true;
+  if(cvGuest){
+    cvGuest.textContent=ten;
+    cvGuest.classList.toggle('long', ten.length>14 && ten.length<=22);
+    cvGuest.classList.toggle('xlong', ten.length>22);
+    cvGuest.classList.remove('loading');
+  }
+  if(hasPersonalName){
+    document.title=ten + ' – ' + BASE_TITLE;
+    const rTen=document.getElementById('r-ten');
+    if(rTen && !rTen.value.trim()) rTen.value=ten;
+  }
 }
 if(rawTo){
-  document.title=guestName + ' – ' + BASE_TITLE;
-  const rTen=document.getElementById('r-ten');
-  if(rTen) rTen.value=guestName;
+  apDungTenKhach(rawTo, true);
+}else if(GUEST_K && API && location.protocol!=='file:'){
+  let cached='';
+  try{ cached=sessionStorage.getItem('gname_'+GUEST_K)||''; }catch(_){}
+  if(cached){
+    apDungTenKhach(cached, true);
+  }else if(cvGuest){
+    cvGuest.textContent='';
+    cvGuest.classList.add('loading');
+  }
+  let _gDone=false;
+  const _gTimer=setTimeout(()=>{if(!_gDone){_gDone=true;if(!hasPersonalName)apDungTenKhach('',false)}},3800);
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn:'layTenKhach',args:[GUEST_K]})})
+    .then(r=>r.json()).then(d=>{
+      _gDone=true; clearTimeout(_gTimer);
+      const t=(d&&d.ok&&d.ok.ten)?String(d.ok.ten).trim():'';
+      if(t){
+        try{ sessionStorage.setItem('gname_'+GUEST_K, t); }catch(_){}
+        apDungTenKhach(t, true);
+      }else if(!hasPersonalName){
+        apDungTenKhach('', false);
+      }
+    }).catch(()=>{
+      _gDone=true; clearTimeout(_gTimer);
+      if(!hasPersonalName) apDungTenKhach('', false);
+    });
+}else{
+  apDungTenKhach('', false);
 }
 if(qs.has('skip')){
   if(cv) cv.classList.add('done');
@@ -718,14 +757,14 @@ function guiRSVP(){
     moCamOn();
   };
   if(location.protocol==='file:'||!API){done();return}
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn:'guiLoiChuc',args:[{ten,loiChuc:loi,thamDu,soNguoi,khachCua,ben:BEN,k:GUEST_K,tenThiep:rawTo?guestName:''}]})})
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn:'guiLoiChuc',args:[{ten,loiChuc:loi,thamDu,soNguoi,khachCua,ben:BEN,k:GUEST_K,tenThiep:hasPersonalName?guestName:''}]})})
     .then(r=>r.json()).then(d=>done(d&&d.ok)).catch(()=>done());
 }
 
 function logQR(hanhDong){
   if(location.protocol==='file:'||!API) return;
-  const ten=(document.getElementById('r-ten')?.value||'').trim() || (rawTo?guestName:'');
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn:'ghiMungCuoi',args:[{ten,tenThiep:rawTo?guestName:'',k:GUEST_K,ben:BEN,hanhDong}]})}).catch(()=>{});
+  const ten=(document.getElementById('r-ten')?.value||'').trim() || (hasPersonalName?guestName:'');
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn:'ghiMungCuoi',args:[{ten,tenThiep:hasPersonalName?guestName:'',k:GUEST_K,ben:BEN,hanhDong}]})}).catch(()=>{});
 }
 function moQR(){qr.classList.add('on');if(!qs.has('qr'))logQR('Mở QR')}
 function moCamOn(){co.classList.add('on')}
