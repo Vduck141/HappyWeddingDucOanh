@@ -226,6 +226,70 @@ html.cv-lock #pg { transform: scale(.965); filter: blur(1.5px); }
 }
 #music-toggle.playing .m-logo { animation-play-state: running; opacity: 1; }
 
+/* === GỢI Ý CUỘN XUỐNG ĐỂ XEM TIẾP (hiện sau khi mở sáp, tự ẩn khi khách cuộn) === */
+#scroll-hint {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 1800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 16px 6px;
+  border-radius: 999px;
+  background: rgba(252, 249, 244, .82);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(138, 104, 78, .26);
+  box-shadow: 0 4px 16px rgba(74, 44, 24, .10);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .55s ease, transform .55s cubic-bezier(.22,.85,.32,1);
+}
+#scroll-hint.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+#scroll-hint:active { transform: translateX(-50%) scale(.96); }
+#scroll-hint .sh-txt {
+  font: italic 12.5px/1.2 'EB Garamond', serif;
+  letter-spacing: .5px;
+  color: #6b4a39;
+  white-space: nowrap;
+}
+#scroll-hint .sh-arr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 15px;
+  margin-top: -1px;
+}
+#scroll-hint .sh-arr svg {
+  width: 14px;
+  height: 8px;
+  display: block;
+  stroke: #8f3a4e;
+  stroke-width: 1.7;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: shWave 1.6s ease-in-out infinite;
+}
+#scroll-hint .sh-arr svg:nth-child(2) {
+  margin-top: -3px;
+  animation-delay: .22s;
+}
+@keyframes shWave {
+  0%, 100% { opacity: .28; transform: translateY(-2px); }
+  50% { opacity: 1; transform: translateY(3px); }
+}
+
 #qr.on .qk{animation:hienRa .35s ease-out}
 #co{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000}
 #co.on{display:flex;animation:mo .3s}
@@ -380,6 +444,13 @@ niềm hạnh phúc trong ngày trọng đại này.</div></div></div>
 </div>
 <div id="music-toggle" role="button" aria-label="Bật/tắt nhạc" onclick="nhac()">
 <img class="m-logo" src="anh/logo-nhac.png?v=3" alt="Nhạc nền"></div>
+<div id="scroll-hint" role="button" aria-label="Cuộn xuống để xem tiếp" onclick="cuonXemTiep()">
+  <span class="sh-txt">Cuộn xuống để xem tiếp</span>
+  <span class="sh-arr" aria-hidden="true">
+    <svg viewBox="0 0 14 8"><path d="M1.5 1.5L7 6.5L12.5 1.5"/></svg>
+    <svg viewBox="0 0 14 8"><path d="M1.5 1.5L7 6.5L12.5 1.5"/></svg>
+  </span>
+</div>
 <audio id="am" autoplay loop playsinline webkit-playsinline preload="auto" src="anh/ngay-dau-tien.mp3"></audio>
 <div id="lb" onclick="if(event.target===this)dongLB()"><span class="x" onclick="dongLB()">×</span><button class="lb-nav l" type="button" onclick="event.stopPropagation();stepLB(-1)">‹</button><img id="lb-img" src="" alt=""><button class="lb-nav r" type="button" onclick="event.stopPropagation();stepLB(1)">›</button></div>
 <div id="co" onclick="if(event.target===this)this.classList.remove('on')"><div class="ck">
@@ -511,12 +582,30 @@ window.addEventListener('blur',_stopNow);
 window.addEventListener('beforeunload',_stopNow);
 document.addEventListener('freeze',_stopNow);
 
+const _sh=document.getElementById('scroll-hint');
+let _shHidden=false;
+function _hienCuon(){
+  if(!_sh||_shHidden||window.scrollY>45) return;
+  _sh.classList.add('show');
+}
+function _anCuon(){
+  if(!_sh) return;
+  _shHidden=true;
+  _sh.classList.remove('show');
+}
+function cuonXemTiep(){
+  _anCuon();
+  window.scrollBy({top: Math.round(window.innerHeight * 0.62), behavior: 'smooth'});
+}
+window.addEventListener('scroll',()=>{if(window.scrollY>45)_anCuon()},{passive:true});
+if(qs.has('skip')) setTimeout(_hienCuon, 200);
+
 function moThiep(){
   if(!cv||cv.classList.contains('opening')) return;
   cv.classList.add('opening');
   if(!_userMuted) batNhac();
   setTimeout(()=>{document.documentElement.classList.remove('cv-lock')},240);
-  setTimeout(()=>{cv.classList.add('done')},1120);
+  setTimeout(()=>{cv.classList.add('done');_hienCuon()},1050);
 }
 
 const ln=document.getElementById('loinhan'),lc=document.getElementById('lc');
