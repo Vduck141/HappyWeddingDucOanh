@@ -299,6 +299,16 @@ html.cv-lock #pg { transform: scale(.965); filter: blur(1.5px); }
 #co .ck>div{position:absolute;box-sizing:border-box}
 #co .x{right:10px;top:6px;font:30px Arial;color:#fff;cursor:pointer;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 #co.on .ca{animation:fadeInUp 1s 1s both}
+#bd{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:2147483000;padding:14px;box-sizing:border-box}
+#bd.on{display:flex;animation:mo .3s}
+#bd .bk{width:100%;max-width:420px;background:#fffdf8;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#5a3d2b}
+#bd .bt{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;font-weight:600;font-size:16px}
+#bd .bt span{font-size:28px;line-height:20px;cursor:pointer;color:#8a6b55;padding:0 4px}
+#bd iframe{display:block;width:100%;height:min(52vh,340px);border:0;background:#eee}
+#bd .bn{display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px}
+#bd .bn a{display:block;text-align:center;padding:11px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600;background:#8b1e2d;color:#fff}
+#bd .bn a.ph{background:#fff;color:#8b1e2d;border:1px solid #8b1e2d}
+#bd .bg{font-size:12.5px;color:#8a6b55;text-align:center;margin-top:2px}
 .qp .c{cursor:pointer} .qp .q img{width:120px;height:120px;display:block}
 .bm{position:absolute;inset:0;display:flex;align-items:center;gap:16px;padding:0 22px;box-sizing:border-box}
 .bm-h{font:700 15px/22px 'EB Garamond';letter-spacing:1.5px;color:rgb(143,58,78);margin-bottom:3px}
@@ -455,6 +465,7 @@ niềm hạnh phúc trong ngày trọng đại này.</div></div></div>
 </div>
 <audio id="am" autoplay loop playsinline webkit-playsinline preload="auto" src="anh/ngay-dau-tien.mp3"></audio>
 <div id="lb" onclick="if(event.target===this)dongLB()"><span class="x" onclick="dongLB()">×</span><button class="lb-nav l" type="button" onclick="event.stopPropagation();stepLB(-1)">‹</button><img id="lb-img" src="" alt=""><button class="lb-nav r" type="button" onclick="event.stopPropagation();stepLB(1)">›</button></div>
+<div id="bd" onclick="if(event.target===this)dongBanDo()"><div class="bk"><div class="bt">Chỉ đường<span onclick="dongBanDo()">×</span></div><iframe id="bdf" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="bn"><a id="bdg" rel="noopener">Mở app Google Maps</a><a id="bda" class="ph">Mở app Bản đồ (Apple)</a><div class="bg">Xem xong, quay lại Zalo / Messenger là thấy thiệp còn nguyên.</div></div></div></div>
 <div id="co" onclick="if(event.target===this)this.classList.remove('on')"><div class="ck">
 <div style="left:0;top:0;width:420px;height:284px;overflow:hidden"><img src="anh/cuoi/3184.webp" alt="Cảm ơn" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block"></div>
 <span class="x" style="position:absolute" onclick="co.classList.remove('on')">×</span>
@@ -775,5 +786,21 @@ document.querySelectorAll('.qp .c').forEach(c=>c.onclick=()=>{
   setTimeout(()=>c.textContent='Sao chép STK',1500);
 });
 if(qs.has('camon'))moCamOn();
-const MAPS='https://maps.app.goo.gl/7cg2kypnTdwUCevf6';if(MAPS){const h=document.getElementById('HEADLINE34'),g=[...document.querySelectorAll('.aw')].find(a=>a.contains(h))||h;g.style.cursor='pointer';g.onclick=()=>window.open(MAPS,'_blank')}
+// Chi duong (15/12/2026): trong Messenger/Zalo (trinh duyet trong app) KHONG chuyen trang thiep sang link ban do
+// (chuyen trang -> app Maps mo, quay lai thay trang trang). Thay vao do mo khung ban do ngay tren thiep + nut mo app
+// (moi nut = 1 lan cham rieng, khong bi chan). Safari/Chrome/may tinh: mo tab moi nhu cu.
+const MAPS='https://maps.app.goo.gl/7cg2kypnTdwUCevf6',MAPQ='Khách Sạn Hoàng Quân, 58 Nguyễn Đổng Chi, Nam Hồng Lĩnh, Hà Tĩnh';
+function dongBanDo(){document.getElementById('bd').classList.remove('on')}
+function moBanDo(){
+  const q=encodeURIComponent(MAPQ),ua=navigator.userAgent;
+  const inApp=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Zalo|Instagram|Line\/|TikTok|musical_ly|Bytedance|; wv\)/i.test(ua);
+  const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),andr=/Android/i.test(ua);
+  if(!inApp){window.open(MAPS,'_blank');return}
+  const f=document.getElementById('bdf');if(!f.src)f.src='https://maps.google.com/maps?q='+q+'&z=16&hl=vi&output=embed';
+  const g=document.getElementById('bdg'),a=document.getElementById('bda');
+  g.href=ios?'comgooglemaps://?q='+q:andr?'intent://maps.google.com/maps?q='+q+'#Intent;scheme=https;package=com.google.android.apps.maps;end':MAPS;
+  if(!ios&&!andr)g.target='_blank';a.href='maps://?q='+q;a.style.display=ios?'':'none';
+  document.getElementById('bd').classList.add('on');
+}
+if(MAPS){const h=document.getElementById('HEADLINE34'),g=[...document.querySelectorAll('.aw')].find(a=>a.contains(h))||h;g.style.cursor='pointer';g.onclick=moBanDo}
 </script></body></html>
