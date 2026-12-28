@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f4ef">
+<title>Gửi ảnh cưới – Đức &amp; Oanh</title>
+<style>
+@font-face{font-family:'Boheme';src:url('fonts/BohemeFloral-Viet.ttf');font-display:swap}
+@font-face{font-family:'Garamond';src:url('fonts/ebgaramond-regular-20250320040439-sbnst.ttf');font-display:swap}
+@font-face{font-family:'Lora';src:url('fonts/lora-regular-20250728035828-eollg.ttf');font-display:swap}
+@font-face{font-family:'LoraDam';src:url('fonts/lora-semibold-20250421105928-zwl-g.ttf');font-display:swap}
+:root{--do:#8f3a4e;--dam:#6f2839;--chu:#4a3b33;--phu:#75655a;--vien:#ddd2c4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:#f7f4ef url(anh/giay.jpg) center/420px;color:var(--chu);font:17px/1.55 Lora,Georgia,serif;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+.bia{height:min(62vw,300px);background:url(anh/1954.webp) 50% 22%/cover;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.dau{text-align:center;padding:0 24px;margin-top:-14px}
+h1{font:400 46px/1.25 Boheme,Garamond,serif;color:var(--do);margin:0}
+h2{font:400 27px/1.25 Garamond,Georgia,serif;margin:10px 0 6px}
+p{margin:0}
+.nho{font-size:15px;color:var(--phu)}
+form,.khoi{padding:0 22px;margin-top:22px}
+label{display:block;font-family:LoraDam,serif;font-size:15px;margin-bottom:6px}
+input[type=text]{width:100%;height:50px;border:1px solid var(--vien);border-radius:10px;background:#fff;padding:0 14px;font:17px Lora,serif;color:var(--chu)}
+input[type=text]:focus{outline:2px solid var(--do);outline-offset:1px}
+.nut{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:1.5px solid var(--do);border-radius:12px;background:var(--do);color:#fff;font:18px LoraDam,serif;cursor:pointer;margin-top:14px;padding:8px 14px}
+.nut.phu{background:#fff;color:var(--do)}
+.nut:active{background:var(--dam);color:#fff}
+.nut:focus-visible{outline:3px solid #c99aa6;outline-offset:2px}
+.nut svg{width:24px;height:24px;flex:none}
+#luoi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 22px;margin-top:20px}
+.o{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#e9e1d6}
+.o canvas{width:100%;height:100%;object-fit:cover;display:block}
+.o .loai{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:13px;color:var(--phu)}
+.o .bo{position:absolute;top:0;right:0;width:36px;height:36px;border:0;background:none;padding:0;cursor:pointer}
+.o .bo::after{content:'✕';position:absolute;top:4px;right:4px;width:23px;height:23px;border-radius:50%;background:rgba(40,25,20,.72);color:#fff;font:13px/23px Arial}
+.o .tt{position:absolute;inset:auto 0 0 0;height:22px;font:12px/22px LoraDam,serif;text-align:center;color:#fff;background:rgba(74,59,51,.78)}
+.o.xong .tt{background:#44621c}.o.loi .tt{background:#a3202f}
+.o.xong canvas{opacity:.6}
+#thanh{position:fixed;left:0;right:0;bottom:0;background:#fffdf9;border-top:1px solid var(--vien);padding:12px 22px calc(12px + env(safe-area-inset-bottom));z-index:2}
+#thanh>div{max-width:436px;margin:0 auto}
+#thanh .nut{margin-top:0}
+.ray{height:8px;border-radius:4px;background:#eadfd2;overflow:hidden;margin:8px 0}
+.ray i{display:block;height:100%;width:0;background:var(--do);transition:width .25s}
+#tinh{display:flex;justify-content:space-between;gap:12px;font-family:LoraDam,serif;font-size:16px;font-variant-numeric:tabular-nums}
+#bao{margin:16px 22px 0;padding:12px 14px;border-radius:10px;background:#fbeceb;color:#8a1c2a;font-size:15.5px}
+#camon{text-align:center;padding:14px 26px 0}
+#camon img{width:104px;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.ray i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="bia" role="img" aria-label="Ảnh cưới Đức và Oanh"></div>
+  <header class="dau"><h1 id="ten2">Đức &amp; Oanh</h1></header>
+
+  <section id="gui">
+    <div class="dau" style="margin-top:0">
+      <h2>Gửi khoảnh khắc bạn đã chụp</h2>
+      <p class="nho">Ảnh và video chỉ cô dâu chú rể xem được.</p>
+    </div>
+    <div class="khoi">
+      <label for="ten">Tên của bạn (không bắt buộc)</label>
+      <input type="text" id="ten" maxlength="40" autocomplete="name" placeholder="Ví dụ: Lan, bạn cấp 3">
+      <button class="nut" id="bChon" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 3-2.5 5 4"/></svg>Chọn ảnh, video</button>
+      <button class="nut phu" id="bChup" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 7h3.5L9 4.5h6L16.5 7H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.8"/></svg>Chụp ngay</button>
+      <input type="file" id="fChon" accept="image/*,video/*" multiple hidden>
+      <input type="file" id="fChup" accept="image/*" capture="environment" hidden>
+    </div>
+  </section>
+
+  <section id="camon" hidden aria-live="polite">
+    <img src="anh/dau-sap.png" alt="">
+    <h2 id="cTieu">Cảm ơn bạn!</h2>
+    <p id="cChu"></p>
+    <button class="nut phu" id="bThem" type="button">Gửi thêm ảnh, video</button>
+  </section>
+
+  <div id="bao" role="alert" hidden></div>
+  <div id="luoi"></div>
+</main>
+
+<div id="thanh" hidden><div>
+  <button class="nut" id="bGui" type="button"></button>
+  <div id="chay" hidden>
+    <div id="tinh"><span id="tDem"></span><span id="tPt"></span></div>
+    <div class="ray"><i id="ray"></i></div>
+    <p class="nho" id="tNhac">Giữ trang này mở tới khi gửi xong.</p>
+  </div>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+var API='https://script.google.com/macros/s/AKfycby9IrmTkd_-4lBo1J5n0JlSqFeIWCwv-HSpNPEt5fhg6PXYOCbiY21cSpSB61ykBwSB/exec';
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API='http://127.0.0.1:9102/exec';   // chạy thử trên máy
+var MIENG=8*1048576, MIENG_DP=3*1048576, SONG_SONG=2, MAX_ANH=60, MAX_VIDEO=1024;
+var q=new URLSearchParams(location.search), ma=q.get('m')||'', ben={g:'gai',t:'trai'}[q.get('b')]||'';
+var $=function(i){return document.getElementById(i)};
+var ds=[], dangGui=false, tenGui='', khoaMan=null;
+if(ben==='gai'){ $('ten2').textContent='Oanh & Đức'; document.title='Gửi ảnh cưới – Oanh & Đức'; }
+
+function nho(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+$('ten').value=nho('ga_ten')||'';
+var daGui; try{ daGui=JSON.parse(nho('ga_da')||'{}')||{}; }catch(e){ daGui={}; }
+
+function bao(s){ $('bao').textContent=s||''; $('bao').hidden=!s; }
+function mb(n){ return n/1048576; }
+function ngu(ms){ return new Promise(function(r){setTimeout(r,ms)}); }
+function loaiFile(f){
+  if(/^(image|video)\//.test(f.type)) return f.type;
+  var d=(f.name.split('.').pop()||'').toLowerCase();
+  return {jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',heic:'image/heic',heif:'image/heif',webp:'image/webp',dng:'image/x-adobe-dng',mp4:'video/mp4',mov:'video/quicktime',m4v:'video/x-m4v','3gp':'video/3gpp',mkv:'video/x-matroska',webm:'video/webm'}[d]||'';
+}
+
+if(!ma||!ben){ $('gui').hidden=true; bao('Bạn hãy quét mã QR trên bàn tiệc để mở đúng trang gửi ảnh nhé.'); return; }
+
+$('bChon').onclick=function(){ $('fChon').click(); };
+$('bChup').onclick=function(){ $('fChup').click(); };
+$('fChon').onchange=$('fChup').onchange=function(){ var a=[].slice.call(this.files); this.value=''; them(a); };
+$('ten').onchange=function(){ nho('ga_ten',this.value.trim()); };
+$('bThem').onclick=function(){
+  ds.forEach(function(x){x.o.remove()}); ds=[];
+  $('camon').hidden=true; $('gui').hidden=false; ve(); $('fChon').click();
+};
+
+function them(files){
+  var trung=0, hong=0, lon=0;
+  files.forEach(function(f){
+    var loai=loaiFile(f), khoa=[f.name,f.size,f.lastModified].join('|');
+    if(!loai||!f.size){ hong++; return; }
+    var laAnh=loai.indexOf('image/')===0;
+    if(mb(f.size)>(laAnh?MAX_ANH:MAX_VIDEO)){ lon++; return; }
+    if(daGui[khoa]||ds.some(function(x){return x.khoa===khoa})){ trung++; return; }
+    var x={f:f,loai:loai,khoa:khoa,tt:'cho',gui:0,url:null};
+    x.o=document.createElement('div'); x.o.className='o';
+    x.o.innerHTML='<span class="loai"></span><button class="bo" type="button" aria-label="Bỏ tệp này"></button><span class="tt" hidden></span>';
+    x.o.querySelector('.loai').textContent=laAnh?'Ảnh':'Video '+Math.max(1,Math.round(mb(f.size)))+' MB';
+    x.o.querySelector('.bo').onclick=function(){ if(x.tt==='cho'&&!dangGui){ x.o.remove(); ds.splice(ds.indexOf(x),1); ve(); } };
+    $('luoi').appendChild(x.o); ds.push(x);
+  });
+  var t=[];
+  if(trung) t.push(trung+' tệp đã chọn hoặc đã gửi rồi nên bỏ qua.');
+  if(lon) t.push(lon+' tệp quá lớn (video tối đa 1 GB).');
+  if(hong) t.push(hong+' tệp không phải ảnh hoặc video.');
+  bao(t.join(' ')); ve(); anhNho();
+}
+
+// Ảnh thu nhỏ: làm lần lượt từng tấm để máy yếu không bị đầy bộ nhớ
+var dangVe=false;
+async function anhNho(){
+  if(dangVe) return; dangVe=true;
+  for(var x; (x=ds.find(function(y){return !y.ve}));){
+    x.ve=true;
+    if(x.loai.indexOf('image/')) continue;
+    try{
+      var b=await createImageBitmap(x.f,{resizeWidth:200,resizeQuality:'low'}), c=document.createElement('canvas');
+      c.width=b.width; c.height=b.height; c.getContext('2d').drawImage(b,0,0); b.close();
+      x.o.insertBefore(c,x.o.firstChild); x.o.querySelector('.loai').hidden=true;
+    }catch(e){}
+  }
+  dangVe=false;
+}
+
+function ve(){
+  var tong=0,da=0,xong=0,loi=0;
+  ds.forEach(function(x){
+    tong+=x.f.size; da+=x.tt==='xong'?x.f.size:Math.min(x.gui,x.f.size);
+    if(x.tt==='xong')xong++; if(x.tt==='loi')loi++;
+    x.o.className='o '+x.tt;
+    var s=x.o.querySelector('.tt');
+    s.hidden=x.tt==='cho'&&!dangGui;
+    s.textContent=x.tt==='xong'?'Đã gửi':x.tt==='loi'?'Chưa gửi được':x.tt==='dang'?Math.floor(x.gui/x.f.size*100)+'%':'Đang chờ';
+    x.o.querySelector('.bo').hidden=dangGui||x.tt!=='cho';
+  });
+  $('thanh').hidden=!ds.length||(xong===ds.length);
+  $('bGui').hidden=dangGui; $('chay').hidden=!dangGui;
+  $('bGui').textContent=loi?'Gửi lại '+loi+' tệp chưa gửi được':'Gửi '+ds.length+' tệp';
+  $('bChon').disabled=$('bChup').disabled=dangGui;
+  if(dangGui){
+    $('tDem').textContent='Đã gửi '+xong+'/'+ds.length;
+    var pt=tong?Math.floor(da/tong*100):0;
+    $('tPt').textContent=pt+'%'; $('ray').style.width=pt+'%';
+  }
+}
+
+async function goi(o,lan){
+  o.ma=ma;
+  for(var i=0;;i++){
+    try{
+      var c=new AbortController(), h=setTimeout(function(){c.abort()},90000);
+      try{
+        var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:c.signal});
+        var j=JSON.parse(await r.text());
+      }finally{ clearTimeout(h); }
+      if(j.loi!=='MAY_CHU') return j;
+      throw new Error(j.chiTiet||'MAY_CHU');
+    }catch(e){
+      if(i>=(lan||5)) throw e;
+      await choMang(); await ngu(Math.min(20000,1000*Math.pow(2,i))*(.6+Math.random()*.8));
+    }
+  }
+}
+async function choMang(){
+  if(navigator.onLine!==false) return;
+  $('tNhac').textContent='Đang mất mạng. Có mạng lại trang sẽ tự gửi tiếp.';
+  for(var i=0;i<600&&navigator.onLine===false;i++) await ngu(1000);
+  $('tNhac').textContent='Giữ trang này mở tới khi gửi xong.';
+}
+
+// Gửi 1 miếng thẳng lên Drive. {xong}|{tiep}|{dut}
+function put(x,tu){
+  return new Promise(function(ok){
+    var den=Math.min(tu+MIENG,x.f.size), r=new XMLHttpRequest(), moc=Date.now();
+    var canh=setInterval(function(){ if(Date.now()-moc>45000) r.abort(); },5000);
+    r.open('PUT',x.url);
+    r.setRequestHeader('Content-Range','bytes '+tu+'-'+(den-1)+'/'+x.f.size);
+    r.upload.onprogress=function(e){ moc=Date.now(); x.gui=tu+e.loaded; ve(); };
+    r.onloadend=function(){
+      clearInterval(canh);
+      if(r.status===200||r.status===201) return ok({xong:true});
+      if(r.status===308){ var m=/(\d+)$/.exec(r.getResponseHeader('Range')||''); return ok(m?{tiep:+m[1]+1}:{dut:true,nhan:true}); }
+      ok({dut:true,ma:r.status});
+    };
+    r.send(x.f.slice(tu,den));
+  });
+}
+function b64(blob){
+  return new Promise(function(ok,loi){ var r=new FileReader(); r.onload=function(){ok(String(r.result).split(',')[1])}; r.onerror=function(){loi(r.error)}; r.readAsDataURL(blob); });
+}
+
+async function guiMot(x){
+  var tu=0, hong=0, duPhong=false;
+  while(true){
+    if(!x.url){ await moPhien([x]); if(!x.url) throw new Error(x.loiMa||'PHIEN'); tu=0; }
+    var k, truoc=tu;
+    if(duPhong){
+      k=await goi({fn:'mieng',url:x.url,tu:tu,size:x.f.size,b64:await b64(x.f.slice(tu,tu+MIENG_DP))});
+      if(k.daNhan!==undefined) k={tiep:k.daNhan};
+    }else k=await put(x,tu);
+    if(k.xong) return;
+    if(k.tiep===undefined){                       // không chắc Drive nhận tới đâu -> hỏi máy chủ
+      await choMang();
+      if(!k.nhan) await ngu(800*(hong+1));
+      var t=await goi({fn:'trangThai',url:x.url,size:x.f.size});
+      if(t.xong) return;
+      if(t.hetPhien){ x.url=null; if(++hong>8) throw new Error('HET_PHIEN'); continue; }
+      if(t.daNhan===undefined){ if(++hong>8) throw new Error('DRIVE'); continue; }
+      k.tiep=t.daNhan;
+    }
+    tu=k.tiep; x.gui=tu; ve();
+    if(tu>truoc) hong=0;
+    else if(++hong>8) throw new Error('KHONG_TIEN');
+    else if(hong>=2&&!duPhong) duPhong=true;      // gửi thẳng không được -> đi vòng qua máy chủ
+  }
+}
+
+async function moPhien(nhom){
+  var j=await goi({fn:'batDau',ben:ben,ten:tenGui,goc:location.origin,files:nhom.map(function(x){return{name:x.f.name,size:x.f.size,type:x.loai}})});
+  if(j.loi){ var e=new Error(j.loi); e.dung=true; throw e; }
+  nhom.forEach(function(x,i){ var k=j.kq[i]||{}; x.url=k.url||null; x.loiMa=k.loi; });
+}
+
+async function giuSang(){ try{ khoaMan=await navigator.wakeLock.request('screen'); }catch(e){} }
+document.addEventListener('visibilitychange',function(){ if(dangGui&&!document.hidden) giuSang(); });
+window.addEventListener('beforeunload',function(e){ if(dangGui){ e.preventDefault(); e.returnValue=''; } });
+
+$('bGui').onclick=async function(){
+  if(dangGui) return;
+  dangGui=true; bao(''); tenGui=$('ten').value.trim(); nho('ga_ten',tenGui); $('gui').hidden=true;
+  ds.forEach(function(x){ if(x.tt==='loi'){ x.tt='cho'; x.gui=0; x.url=null; } });
+  giuSang(); ve(); window.scrollTo(0,0);
+  var hang=ds.filter(function(x){return x.tt==='cho'}), dung=null, mo=Promise.resolve();
+  // mở phiên theo cụm 10 tệp, chỉ khi sắp cần
+  function layPhien(x){
+    return mo=mo.catch(function(){}).then(function(){
+      if(x.url||dung) return;
+      return moPhien([x].concat(hang.filter(function(y){return y.tt==='cho'&&!y.url&&!y.loiMa}).slice(0,9)));
+    });
+  }
+  async function tho(){
+    for(var x; !dung&&(x=hang.shift());){
+      x.tt='dang'; ve();
+      try{
+        await layPhien(x); if(dung) throw new Error('DUNG');
+        await guiMot(x);
+        x.tt='xong'; x.gui=x.f.size; daGui[x.khoa]=1; nho('ga_da',JSON.stringify(daGui));
+      }catch(e){ if(e.dung) dung=e.message; x.tt='loi'; x.gui=0; console.warn('Gửi lỗi',x.f.name,e); }
+      ve();
+    }
+  }
+  var t=[]; for(var i=0;i<SONG_SONG;i++) t.push(tho()); await Promise.all(t);
+  ds.forEach(function(x){ if(x.tt!=='xong') x.tt='loi'; });
+  dangGui=false; if(khoaMan){ khoaMan.release().catch(function(){}); khoaMan=null; }
+  ve();
+  var xong=ds.filter(function(x){return x.tt==='xong'}).length;
+  if(xong===ds.length){
+    $('cChu').textContent='Đã nhận đủ '+xong+' tệp. Đám cưới của '+$('ten2').textContent+' thêm nhiều kỷ niệm nhờ bạn.';
+    $('camon').hidden=false; window.scrollTo(0,0);
+  }else{
+    $('gui').hidden=false;
+    bao(dung==='DA_DONG'?'Trang đã ngừng nhận ảnh. Bạn gửi trực tiếp cho cô dâu chú rể qua Zalo giúp nhé.':
+        dung==='MA_SAI'?'Mã không đúng. Bạn quét lại mã QR trên bàn tiệc nhé.':
+        dung==='DAY'?'Kho ảnh đã đầy. Bạn gửi trực tiếp cho cô dâu chú rể qua Zalo giúp nhé.':
+        'Đã gửi '+xong+'/'+ds.length+' tệp. Mạng đang yếu, bạn bấm «Gửi lại» bên dưới, hoặc về nhà mở lại trang này để gửi tiếp.');
+  }
+};
+})();
+</script>
+</body>
+</html>
